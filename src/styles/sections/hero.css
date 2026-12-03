@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Hero Section — Asymmetric Editorial Darkroom Aperture
+   Portrait looks left -> placed right to guide gaze onto typography.
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(88px, 10vh, 118px);
+  padding-bottom: clamp(84px, 11vh, 116px);
+  border-bottom: 1px solid var(--ivory-hairline);
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 64px);
+  align-items: center;
+}
+
+.hero-copy {
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+}
+
+.hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ivory-ink-secondary);
+}
+
+.hero-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-light);
+}
+
+.hero-coord {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ivory-ink-muted);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(54px, 7.6vw, 108px);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: var(--ivory-ink-primary);
+}
+
+.hero-role-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hero-role-rule {
+  width: 36px;
+  height: 1px;
+  background-color: var(--accent-light);
+  flex-shrink: 0;
+}
+
+.hero-role {
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ivory-ink-primary);
+}
+
+.hero-tagline {
+  font-size: clamp(17px, 1.65vw, 20px);
+  line-height: 1.55;
+  color: var(--ivory-ink-secondary);
+  max-width: 38ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.hero-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--ivory-hairline);
+}
+
+.hero-meta-item {
+  display: grid;
+  gap: 2px;
+}
+
+.hero-meta-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ivory-ink-muted);
+}
+
+.hero-meta-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ivory-ink-primary);
+}
+
+/* Editorial Portrait Aperture */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.portrait-aperture {
+  position: relative;
+  width: min(440px, 100%);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--ivory-surface);
+  border: 1px solid var(--ivory-hairline-strong);
+  box-shadow: var(--shadow-light-md);
+}
+
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: #d9d6d0;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: contrast(1.04);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Soft edge integration so the portrait belongs to warm ivory paper */
+.portrait-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 42px rgba(24, 22, 19, 0.14);
+  border-radius: inherit;
+}
+
+/* Registration Crosshair Corners — Signature Editorial Detail */
+.reg-mark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-color: var(--accent-light);
+}
+
+.reg-mark--tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent-light);
+  border-left: 2px solid var(--accent-light);
+  border-top-left-radius: 4px;
+}
+
+.reg-mark--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--accent-light);
+  border-right: 2px solid var(--accent-light);
+  border-bottom-right-radius: 4px;
+}
+
+.portrait-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2) var(--space-1);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ivory-ink-muted);
+}
+
+.hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ivory-ink-secondary);
+}
+
+@media (max-width: 959px) {
+  .hero-section {
+    padding-top: 92px;
+    padding-bottom: 48px;
+    min-height: auto;
+  }
+
+  .hero-grid {
+    gap: 28px;
+  }
+
+  .hero-copy {
+    gap: var(--space-4);
+  }
+
+  .hero-meta-strip {
+    display: none;
+  }
+
+  .portrait-aperture {
+    width: min(380px, 100%);
+  }
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(40px, 5vw, 72px);
+  }
+
+  .hero-visual {
+    justify-content: flex-end;
+  }
+}

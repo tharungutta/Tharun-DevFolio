@@ -1,0 +1,173 @@
+/* ==========================================================================
+   In-Page Origami / Architectural Fold-Out Resume Viewer
+   ========================================================================== */
+
+.resume-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-modal) + 5);
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 28px);
+  background-color: rgba(16, 15, 13, 0.78);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.resume-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.resume-stage {
+  width: min(880px, 100%);
+  max-height: 90vh;
+  perspective: 1400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-sheet {
+  background-color: #faf8f3;
+  color: #181613;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(24, 22, 19, 0.18);
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.45);
+  overflow-y: auto;
+  max-height: 90vh;
+  transform-style: preserve-3d;
+}
+
+.resume-fold-panel {
+  transform-origin: top center;
+  will-change: transform, opacity;
+  padding: clamp(18px, 3vw, 28px) clamp(20px, 4vw, 40px);
+  border-bottom: 1px solid rgba(24, 22, 19, 0.1);
+}
+
+.resume-fold-panel:last-child {
+  border-bottom: 0;
+}
+
+.resume-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 14px clamp(20px, 4vw, 40px);
+  background-color: #181613;
+  color: #f4f0e8;
+}
+
+.resume-topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.resume-mode-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  border: 1px solid rgba(244, 240, 232, 0.2);
+  color: #b5aea2;
+}
+
+.resume-mode-btn.is-active {
+  background-color: #e05d41;
+  border-color: #e05d41;
+  color: #181613;
+  font-weight: 600;
+}
+
+.resume-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-xs);
+  background-color: #f4f0e8;
+  color: #181613;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.resume-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(244, 240, 232, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f4f0e8;
+}
+
+.resume-head-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1;
+}
+
+.resume-head-meta {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #5e564c;
+}
+
+.resume-sec-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #b83e25;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.resume-two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.resume-block-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.resume-block-sub {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #6f675c;
+  margin-bottom: 6px;
+}
+
+.resume-list {
+  display: grid;
+  gap: 4px;
+  font-size: 13.5px;
+  color: #3f3a33;
+}
+
+.resume-pdf-frame {
+  width: 100%;
+  height: 74vh;
+  border: 0;
+  display: block;
+}
+
+@media (min-width: 720px) {
+  .resume-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

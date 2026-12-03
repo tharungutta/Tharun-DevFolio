@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Architectural Pointer + GPU Corner-Snap Magnetic Frame Cursor
+   Snaps 4 lightweight corner brackets around hovered controls via translate3d.
+   ========================================================================== */
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.cursor-layer.is-visible {
+  opacity: 1;
+}
+
+/* Crisp Editorial Nib Pointer */
+.cursor-nib {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin: -2px 0 0 -2px;
+  will-change: transform, opacity;
+  transition: opacity 140ms ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
+}
+
+.cursor-layer.is-snapped .cursor-nib {
+  opacity: 0.35;
+}
+
+.cursor-nib-fill {
+  fill: #181613;
+  stroke: #f4f0e8;
+  stroke-width: 1.4;
+}
+
+.cursor-nib-tip {
+  fill: var(--accent-light);
+}
+
+.cursor-layer.is-dark .cursor-nib-fill {
+  fill: #f4f0e8;
+  stroke: #141311;
+}
+
+.cursor-layer.is-dark .cursor-nib-tip {
+  fill: var(--accent-dark);
+}
+
+/* 4 GPU-Composited Corner Brackets */
+.cursor-bracket {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-color: var(--accent-light);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 160ms ease,
+    border-color 180ms ease;
+}
+
+.cursor-layer.is-snapped .cursor-bracket {
+  opacity: 1;
+}
+
+.cursor-layer.is-dark .cursor-bracket {
+  border-color: var(--accent-dark);
+}
+
+.cursor-bracket--tl {
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-top-left-radius: 3px;
+}
+
+.cursor-bracket--tr {
+  border-top-width: 2px;
+  border-right-width: 2px;
+  border-top-right-radius: 3px;
+}
+
+.cursor-bracket--bl {
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+  border-bottom-left-radius: 3px;
+}
+
+.cursor-bracket--br {
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+  border-bottom-right-radius: 3px;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-layer {
+    display: none !important;
+  }
+}

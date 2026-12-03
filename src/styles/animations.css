@@ -1,0 +1,199 @@
+/* ==========================================================================
+   GPU-Composited Animation Utilities, Section Backdrops & Reduced Motion
+   Only transform, opacity, and SVG stroke-dashoffset are animated.
+   ========================================================================== */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SplitText characters & words */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.split-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+[data-decrypt] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared Layer Container Safety */
+.section {
+  overflow: hidden;
+}
+
+.section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* 1. Hero Canvas & SVG Beams Background */
+.bg-canvas-layer,
+.hero-beams-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-beams-svg {
+  opacity: 0.9;
+}
+
+/* 2. About Kinetic Watermark Bands */
+.about-bg-marquee {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 48px;
+  overflow: hidden;
+  opacity: 0.045;
+}
+
+.bg-band {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10vw, 136px);
+  line-height: 0.95;
+  white-space: nowrap;
+  color: var(--ivory-ink-primary);
+  will-change: transform;
+}
+
+/* 3. Skills Polar Radar Sweep */
+.skills-bg-radar {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.radar-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(244, 240, 232, 0.07) 1px,
+    transparent 0
+  );
+  background-size: 32px 32px;
+}
+
+.radar-sweep {
+  position: absolute;
+  top: 50%;
+  left: 32%;
+  width: 900px;
+  height: 900px;
+  margin-left: -450px;
+  margin-top: -450px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(224, 93, 65, 0.09) 0deg,
+    rgba(224, 93, 65, 0) 58deg,
+    transparent 360deg
+  );
+  animation: spin-cw 22s linear infinite;
+}
+
+/* 4. Projects Architectural Drafting Lines */
+.projects-bg-draft {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: repeating-linear-gradient(
+    -35deg,
+    rgba(24, 22, 19, 0.025) 0px,
+    rgba(24, 22, 19, 0.025) 1px,
+    transparent 1px,
+    transparent 44px
+  );
+  animation: draft-drift 28s linear infinite;
+}
+
+@keyframes draft-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-44px, -44px, 0);
+  }
+}
+
+/* 5. Journey Isometric Dot Wave */
+.journey-bg-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: radial-gradient(
+    rgba(184, 62, 37, 0.11) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+}
+
+/* 6. Contact Architectural Monogram Watermark */
+.contact-bg-horizon {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 24px 48px;
+  overflow: hidden;
+}
+
+.contact-watermark {
+  font-family: var(--font-display);
+  font-size: clamp(180px, 26vw, 360px);
+  line-height: 0.78;
+  color: rgba(244, 240, 232, 0.03);
+  user-select: none;
+  will-change: transform;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .orbit-ring,
+  .radar-sweep,
+  .projects-bg-draft {
+    animation: none !important;
+  }
+}

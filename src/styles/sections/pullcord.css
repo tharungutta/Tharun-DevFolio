@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Physical Pull-Cord Light Switch — Anchored Completely on the Left Edge
+   ========================================================================== */
+
+.pullcord-widget {
+  position: fixed;
+  top: 0;
+  left: clamp(12px, 2vw, 24px);
+  z-index: calc(var(--z-nav) + 2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: none;
+}
+
+.pullcord-mount {
+  width: 26px;
+  height: 10px;
+  border-radius: 0 0 8px 8px;
+  background-color: var(--ivory-ink-primary);
+  border: 1px solid var(--ivory-hairline-strong);
+  border-top: 0;
+  transition: background-color 300ms ease;
+}
+
+.pullcord-svg {
+  width: 44px;
+  height: 108px;
+  overflow: visible;
+  cursor: grab;
+}
+
+.pullcord-svg:active {
+  cursor: grabbing;
+}
+
+.pullcord-line {
+  stroke: var(--ivory-ink-primary);
+  stroke-width: 2;
+  stroke-dasharray: 2 3;
+  fill: none;
+  transition: stroke 300ms ease;
+}
+
+.pullcord-handle {
+  fill: var(--ivory-surface);
+  stroke: var(--ivory-ink-primary);
+  stroke-width: 1.75;
+  transition:
+    fill 300ms ease,
+    stroke 300ms ease;
+}
+
+.pullcord-filament {
+  fill: var(--accent-light);
+  transition: fill 300ms ease;
+}
+
+html[data-theme="dark"] .pullcord-handle {
+  fill: #2a2419;
+  stroke: #f5b841;
+}
+
+html[data-theme="dark"] .pullcord-filament {
+  fill: #f5b841;
+}
+
+.pullcord-hint {
+  margin-top: -10px;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  background-color: var(--ivory-surface);
+  border: 1px solid var(--ivory-hairline-strong);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--ivory-ink-muted);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--dur-fast) ease,
+    transform var(--dur-fast) ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.pullcord-widget:hover .pullcord-hint,
+.pullcord-widget:focus-within .pullcord-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .pullcord-widget {
+    left: 10px;
+  }
+
+  .pullcord-svg {
+    height: 86px;
+  }
+}

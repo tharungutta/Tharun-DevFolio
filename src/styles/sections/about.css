@@ -1,0 +1,405 @@
+/* ==========================================================================
+   About Me — Narrative, Compact Asymmetric Bento, Credentials & Qualities
+   ========================================================================== */
+
+.about-section {
+  border-bottom: 1px solid var(--ivory-hairline);
+}
+
+.about-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  margin-bottom: clamp(28px, 4vw, 44px);
+  align-items: start;
+}
+
+.about-narrative {
+  display: grid;
+  gap: var(--space-3);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ivory-ink-secondary);
+  max-width: 62ch;
+}
+
+.about-tagline-callout {
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--ivory-surface);
+  border: 1px solid var(--ivory-hairline-strong);
+  border-left: 3px solid var(--accent-light);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.about-tagline-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-light);
+}
+
+.about-tagline-quote {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ivory-ink-primary);
+}
+
+/* Asymmetric Bento Grid (Compact Proportions) */
+.about-bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+
+.bento-tile {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 2.5vw, 24px);
+  border: 1px solid var(--ivory-hairline-strong);
+  background-color: var(--ivory-surface);
+  box-shadow: var(--shadow-light-sm);
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-3);
+  overflow: hidden;
+  transition:
+    transform var(--dur-ui) var(--ease-editorial),
+    border-color var(--dur-ui) var(--ease-editorial);
+}
+
+.bento-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--ivory-ink-primary);
+}
+
+.bento-tile--dark {
+  background-color: var(--charcoal-bg);
+  color: var(--charcoal-ink-primary);
+  border-color: var(--charcoal-hairline-strong);
+  --accent-current: var(--accent-dark);
+}
+
+.bento-tile--dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(224, 93, 65, 0.14),
+    transparent 65%
+  );
+  transition: opacity var(--dur-ui) var(--ease-editorial);
+}
+
+.bento-tile--dark.has-spotlight::before {
+  opacity: 1;
+}
+
+.bento-tile--dark .bento-detail {
+  color: var(--charcoal-ink-secondary);
+}
+
+.bento-tile--accent {
+  background-color: var(--ivory-recessed);
+  border-color: rgba(184, 62, 37, 0.28);
+}
+
+.bento-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ivory-ink-muted);
+}
+
+.bento-tile--dark .bento-top-meta {
+  color: var(--charcoal-ink-muted);
+}
+
+.bento-metric {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.8vw, 46px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-tile--accent .bento-metric {
+  color: var(--accent-light);
+}
+
+.bento-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.bento-detail {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ivory-ink-secondary);
+}
+
+/* Compact Verified Credentials Strip */
+.bento-tile--certified {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.certified-compact-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.certified-info-col {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.credential-badges-col {
+  display: grid;
+  gap: 6px;
+}
+
+.credential-pill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  background-color: var(--ivory-recessed);
+  border: 1px solid var(--ivory-hairline);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ivory-ink-primary);
+}
+
+.credential-pill-row--dark {
+  background-color: var(--charcoal-bg);
+  color: var(--charcoal-ink-primary);
+  border-color: var(--charcoal-hairline);
+}
+
+.hackerrank-sql-tag {
+  color: #4cc38a;
+  font-weight: 500;
+}
+
+.cert-showcase-btn {
+  position: relative;
+  width: 152px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  background-color: var(--ivory-bg);
+  border: 1px solid var(--ivory-hairline-strong);
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    border-color var(--dur-fast) var(--ease-editorial),
+    box-shadow var(--dur-fast) var(--ease-editorial);
+}
+
+.cert-showcase-btn:hover {
+  border-color: var(--accent-light);
+  box-shadow: var(--shadow-light-md);
+}
+
+.cert-frame-wrap {
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--ivory-hairline);
+}
+
+.cert-thumb-img {
+  width: 100%;
+  aspect-ratio: 1100 / 780;
+  object-fit: cover;
+  transition: transform 380ms var(--ease-editorial);
+}
+
+.cert-showcase-btn:hover .cert-thumb-img {
+  transform: scale(1.04);
+}
+
+.cert-thumb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent-light);
+}
+
+.cert-modal-img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ivory-hairline-strong);
+}
+
+/* Compact 2-Column Profile Dossier Tile */
+.bento-dossier {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px var(--space-5);
+}
+
+.dossier-cell {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ivory-hairline);
+  display: grid;
+  gap: 2px;
+}
+
+.dossier-key {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ivory-ink-muted);
+}
+
+.dossier-val {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ivory-ink-primary);
+  line-height: 1.35;
+}
+
+/* Interactive Personal Qualities Band */
+.qualities-stage {
+  padding: clamp(18px, 2.5vw, 24px);
+  border-radius: var(--radius-lg);
+  background-color: var(--ivory-surface);
+  border: 1px solid var(--ivory-hairline);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.qualities-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.qualities-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.quality-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--ivory-hairline-strong);
+  background-color: var(--ivory-bg);
+  color: var(--ivory-ink-primary);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition:
+    background-color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial),
+    transform var(--dur-fast) var(--ease-editorial);
+}
+
+.quality-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--ivory-ink-primary);
+}
+
+.quality-chip.is-active {
+  background-color: var(--ivory-ink-primary);
+  color: var(--ivory-surface);
+  border-color: var(--ivory-ink-primary);
+}
+
+.quality-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-light);
+}
+
+.quality-readout {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--ivory-hairline);
+  font-size: 14.5px;
+  color: var(--ivory-ink-secondary);
+}
+
+@media (min-width: 560px) {
+  .dossier-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dossier-cell--wide {
+    grid-column: 1 / -1;
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .certified-compact-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cert-showcase-btn {
+    width: 100%;
+    max-width: 240px;
+  }
+}
+
+@media (min-width: 780px) {
+  .about-bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .bento-tile--cgpa {
+    grid-column: span 4;
+  }
+  .bento-tile--fullstack {
+    grid-column: span 4;
+  }
+  .bento-tile--texus {
+    grid-column: span 4;
+  }
+  .bento-tile--certified {
+    grid-column: span 5;
+  }
+  .bento-tile--dossier {
+    grid-column: span 7;
+  }
+}
+
+@media (min-width: 960px) {
+  .about-top-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+  }
+}

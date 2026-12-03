@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Design Tokens — Figma-aligned variables & Unslop neutral ramps
+   World: Warm Architectural Paper, Charcoal Ink & Darkroom Photography
+   ========================================================================== */
+
+:root {
+  /* Warm Ivory Light Ramp */
+  --ivory-bg: #f4f0e8;
+  --ivory-surface: #faf8f3;
+  --ivory-recessed: #eae4d8;
+  --ivory-ink-primary: #181613;
+  --ivory-ink-secondary: #4d473f;
+  --ivory-ink-muted: #6f675c;
+  --ivory-hairline: rgba(24, 22, 19, 0.12);
+  --ivory-hairline-strong: rgba(24, 22, 19, 0.24);
+
+  /* Darkroom Charcoal Ramp */
+  --charcoal-bg: #141311;
+  --charcoal-surface: #1c1a17;
+  --charcoal-raised: #26231f;
+  --charcoal-ink-primary: #f4f0e8;
+  --charcoal-ink-secondary: #b5aea2;
+  --charcoal-ink-muted: #8a8377;
+  --charcoal-hairline: rgba(244, 240, 232, 0.11);
+  --charcoal-hairline-strong: rgba(244, 240, 232, 0.24);
+
+  /* Controlled Single Accent — Architectural Vermilion */
+  --accent-light: #b83e25;
+  --accent-light-hover: #9c321d;
+  --accent-dark: #e05d41;
+  --accent-dark-hover: #eb7359;
+  --accent-soft: rgba(184, 62, 37, 0.08);
+  --accent-dark-soft: rgba(224, 93, 65, 0.14);
+
+  /* Semantic Status (toned to palette) */
+  --status-success: #2c7a51;
+  --status-success-dark: #4cc38a;
+
+  /* Typography Families */
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 4px Spatial Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Nested Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Container & Layout */
+  --container-max: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-pad-y: clamp(72px, 9vw, 128px);
+
+  /* Elevation (Quiet & Neutral) */
+  --shadow-light-sm: 0 1px 2px rgba(24, 22, 19, 0.05);
+  --shadow-light-md: 0 14px 36px rgba(24, 22, 19, 0.08);
+  --shadow-dark-highlight: inset 0 1px 0 rgba(244, 240, 232, 0.10);
+
+  /* Motion Tokens — Single Decelerating Curve */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-ui: 220ms;
+  --dur-enter: 520ms;
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-nav: 50;
+  --z-drawer: 70;
+  --z-modal: 90;
+}
+
+/* ==========================================================================
+   Pull-Cord Dark Mode Override (html[data-theme="dark"])
+   Transforms Warm Ivory Editorial pages into Darkroom Nocturne
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  --ivory-bg: #11100e;
+  --ivory-surface: #191815;
+  --ivory-recessed: #24221d;
+  --ivory-ink-primary: #f4f0e8;
+  --ivory-ink-secondary: #b8b0a3;
+  --ivory-ink-muted: #8a8275;
+  --ivory-hairline: rgba(244, 240, 232, 0.11);
+  --ivory-hairline-strong: rgba(244, 240, 232, 0.22);
+  --accent-light: #e05d41;
+  --accent-light-hover: #eb7359;
+  --shadow-light-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-light-md: 0 18px 42px rgba(0, 0, 0, 0.55);
+  background-color: #11100e;
+}
+
+html,
+body,
+.section-light {
+  transition:
+    background-color 380ms var(--ease-editorial),
+    color 380ms var(--ease-editorial);
+}

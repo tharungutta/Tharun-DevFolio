@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Journey & Approach — Interactive Milestone Index + Engineering Physics Dial
+   ========================================================================== */
+
+.journey-section {
+  border-top: 1px solid var(--ivory-hairline);
+  border-bottom: 1px solid var(--ivory-hairline);
+}
+
+.journey-rail-wrap {
+  position: relative;
+  height: 2px;
+  background-color: var(--ivory-hairline-strong);
+  margin-bottom: var(--space-6);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.journey-rail-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-light);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.journey-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+}
+
+/* Left: Minimal Kinetic Accordion List */
+.journey-accordion {
+  border-top: 1px solid var(--ivory-hairline-strong);
+}
+
+.journey-row {
+  width: 100%;
+  text-align: left;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--ivory-hairline-strong);
+  display: grid;
+  gap: 8px;
+  transition: padding-left var(--dur-fast) var(--ease-editorial);
+}
+
+.journey-row:hover,
+.journey-row.is-active {
+  padding-left: 10px;
+}
+
+.journey-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.journey-row-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.15;
+  color: var(--ivory-ink-primary);
+}
+
+.journey-row.is-active .journey-row-title {
+  color: var(--accent-light);
+}
+
+.journey-row-period {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ivory-ink-muted);
+  white-space: nowrap;
+}
+
+.journey-row-detail {
+  display: none;
+  font-size: 14px;
+  color: var(--ivory-ink-secondary);
+}
+
+.journey-row.is-active .journey-row-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.journey-row-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ivory-ink-primary);
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+  background-color: var(--ivory-recessed);
+}
+
+/* Right: Interactive Engineering Physics Dial */
+.dial-stage {
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 36px);
+  background-color: var(--charcoal-bg);
+  color: var(--charcoal-ink-primary);
+  border: 1px solid var(--charcoal-hairline-strong);
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+}
+
+.dial-topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--accent-dark);
+}
+
+.dial-arena {
+  position: relative;
+  width: min(300px, 100%);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.dial-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dial-needle {
+  transform-origin: 150px 150px;
+}
+
+.dial-center-readout {
+  width: 146px;
+  text-align: center;
+  display: grid;
+  gap: 4px;
+  z-index: 2;
+}
+
+.dial-step-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-dark);
+}
+
+.dial-step-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.dial-step-desc {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--charcoal-ink-secondary);
+}
+
+.dial-quadrants {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dial-btn {
+  padding: 8px 6px;
+  border-radius: var(--radius-xs);
+  background-color: var(--charcoal-surface);
+  border: 1px solid var(--charcoal-hairline);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--charcoal-ink-secondary);
+  text-align: center;
+  transition:
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.dial-btn.is-active {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #141311;
+  font-weight: 600;
+}
+
+@media (min-width: 920px) {
+  .journey-split {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .dial-quadrants {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
