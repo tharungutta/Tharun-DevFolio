@@ -19,7 +19,7 @@
 ![Anime.js](https://img.shields.io/badge/Anime.js_4-B83E25?style=flat-square)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-**[Experience](#01--the-experience) · [Projects](#03--selected-projects) · [Architecture](#05--architecture) · [Quick Start](#06--quick-start) · [Connect](#09--connect)**
+**[Experience](#01--the-experience) · [Projects](#03--selected-projects) · [Architecture](#04--architecture) · [Quick Start](#05--quick-start) · [Connect](#08--connect)**
 
 </div>
 
@@ -106,40 +106,7 @@ A responsive celebration and event planning showcase designed around curated the
 
 [![Repository](https://img.shields.io/badge/Repository-181613?style=flat-square&logo=github)](https://github.com/tharungutta/Me_Kannamma-Event_Planner) [![Live Demo](https://img.shields.io/badge/Live_Demo-B83E25?style=flat-square)](https://mekannamma-eventplanner.netlify.app/)
 
-## 04 — Design Language
-
-Inspired by warm architectural paper, charcoal ink and monochrome darkroom photography.
-
-| Warm Ivory | Charcoal | Vermilion |
-| :---: | :---: | :---: |
-| ![Ivory](https://img.shields.io/badge/-%23F4F0E8-F4F0E8?style=for-the-badge) | ![Charcoal](https://img.shields.io/badge/-%23141311-141311?style=for-the-badge) | ![Vermilion](https://img.shields.io/badge/-%23B83E25-B83E25?style=for-the-badge) |
-| Editorial canvas | Darkroom surfaces | Signature accent |
-
-**Typography:** Instrument Serif for expressive headings, Instrument Sans for interface text and JetBrains Mono for technical details.
-
-**Motion philosophy:** Staggered entrances, spring-based interactions, SVG signal paths, subtle parallax and distinct section transitions. Reduced-motion preferences are considered by the animation system.
-
-### Design inspiration & adaptation
-
-| Resource | Application |
-| :--- | :--- |
-| [Aceternity UI](https://ui.aceternity.com/) | Spotlights, background beams and tilt effects |
-| [React Bits](https://reactbits.dev/) | Magnetic elements, split text, decrypted text and dock inspiration |
-| [Magic UI](https://magicui.design/) | Orbital skills, animated beams and grid patterns |
-| [Motion Primitives](https://motion-primitives.com/) | Composable animation architecture |
-| [21st.dev](https://21st.dev/) | Editorial layouts and asymmetric compositions |
-| [Unslop](https://github.com/heydamir/unslop) | Design quality audit and anti-generic UI refinement |
-| [Figma](https://www.figma.com/) | Design token and layout methodology |
-| [Motion](https://motion.dev/) | Scroll motion and entrance choreography |
-| [Anime.js](https://animejs.com/) | SVG animation, timelines and spring interactions |
-| [3D Icons](https://3dicons.co/) | Isometric visual inspiration |
-| [Open Peeps](https://www.openpeeps.com/) | Editorial illustration inspiration |
-| [unDraw](https://undraw.co/) | Architectural vector illustration inspiration |
-| [UI Peak](https://uipeak.io/) | Pull-cord switch, stacked cards, origami résumé and spring dial |
-
-React-oriented patterns are adapted into native JavaScript, CSS and SVG. Motion and Anime.js are installed runtime dependencies; other resources are design references or development resources.
-
-## 05 — Architecture
+## 04 — Architecture
 
 ```text
 Tharun-DevFolio/
@@ -189,7 +156,7 @@ flowchart TD
 
 The architecture separates content, presentation and behavior so the portfolio can evolve without rebuilding every section.
 
-## 06 — Quick Start
+## 05 — Quick Start
 
 **Prerequisites:** Node.js compatible with Vite 6 and npm.
 
@@ -220,7 +187,7 @@ Open the local URL printed by Vite in your terminal.
 
 The portrait, certificates and résumé are served from `public/assets/`. When replacing the résumé, also check its download path in [ResumeViewer.js](src/components/ResumeViewer.js).
 
-## 07 — Engineering & Deployment
+## 06 — Engineering & Deployment
 
 The project uses a static architecture with no portfolio backend required. Modular JavaScript, optimized image assets, semantic markup, focus handling and reduced-motion support are part of the implementation and design approach.
 
@@ -231,7 +198,7 @@ The project uses a static architecture with no portfolio backend required. Modul
 | Production host | [Vercel](https://tharun-gutta-devfolio.vercel.app/) |
 | Alternative host | Netlify, with included `netlify.toml` |
 
-## 08 — Behind the Design
+## 07 — Behind the Design
 
 Explore the documentation for the decisions behind the interface:
 
@@ -241,7 +208,7 @@ Explore the documentation for the decisions behind the interface:
 
 Special thanks to the creators of the referenced design resources, including Damir Sokolovsky for [Unslop](https://github.com/heydamir/unslop). Refer to each project's respective licensing terms before reusing its assets or code.
 
-## 09 — Connect
+## 08 — Connect
 
 I'm interested in Java Full Stack Developer roles, software engineering opportunities and thoughtful web collaborations.
 
