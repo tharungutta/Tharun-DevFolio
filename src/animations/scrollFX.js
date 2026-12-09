@@ -43,26 +43,7 @@ export function initDistinctScrollEffects() {
     );
   }
 
-  // 3. Projects — Alternating counter-glide on preview frames vs dossiers
-  const projects = document.getElementById("projects");
-  if (projects) {
-    const plates = projects.querySelectorAll(".project-plate");
-    plates.forEach((plate, idx) => {
-      const preview = plate.querySelector(".project-preview-frame");
-      if (!preview) return;
-      const shift = idx % 2 === 0 ? "18px" : "-18px";
-      cleanups.push(
-        scroll(
-          animate(preview, {
-            transform: [`translateY(${shift})`, "translateY(0px)"],
-          }),
-          { target: plate, offset: ["start end", "center center"] }
-        )
-      );
-    });
-  }
-
-  // 4. Journey — Scroll-linked horizontal rail progress bar
+  // 3. Journey — Scroll-linked horizontal rail progress bar
   const journey = document.getElementById("journey");
   const railFill = journey?.querySelector(".journey-rail-fill");
   if (journey && railFill) {

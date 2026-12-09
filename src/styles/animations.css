@@ -118,6 +118,7 @@
 .projects-bg-draft {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: 1;
   background-image: repeating-linear-gradient(
@@ -127,7 +128,6 @@
     transparent 1px,
     transparent 44px
   );
-  animation: draft-drift 28s linear infinite;
 }
 
 @keyframes draft-drift {

@@ -16,24 +16,19 @@ export const PROJECTS_SECTION = {
       themeBadge: "AI & Java Full Stack",
       category: "Campus Placement & Skill-Gap Platform",
       title: "Class2Career — AI Smart Placement Portal",
-      subtitle:
-        "Connecting students, recruiters, and campus placement officers inside one role-based full-stack workspace.",
+      subtitle: "Role-based placement & skill-gap platform for students, recruiters, and officers.",
       description:
-        "Built with Java 17, Spring Boot 3.4, Spring Security (HttpOnly JWT + CSRF), MySQL 8, and React 18, Class2Career combines ATS resume analysis, skill-gap matching, proctored 20-question skill assessments, and Gemini-powered study roadmaps.",
+        "Built with Java 17, Spring Boot 3.4, MySQL 8, and React 18, featuring ATS resume scoring, proctored skill tests, and Gemini AI study roadmaps.",
       technologies: [
         "Java 17",
-        "Spring Boot 3.4",
-        "Spring Security",
-        "MySQL 8.0",
+        "Spring Boot",
+        "MySQL 8",
         "React 18",
-        "TypeScript",
-        "Google Gemini",
-        "Railway",
+        "Gemini AI",
       ],
       features: [
-        "Three dedicated workspaces: Student, Recruiter & Placement Officer",
-        "ATS resume compatibility scoring (>80% application gate) & skill-gap analyzer",
-        "Proctored MCQ skill verification tests & Gemini AI study roadmaps",
+        "ATS resume gate (>80% match) & automated skill-gap analyzer",
+        "Student, Recruiter & Placement Officer workspaces",
       ],
       links: {
         github: {
@@ -88,23 +83,19 @@ export const PROJECTS_SECTION = {
       themeBadge: "Community PWA · Live Ledger",
       category: "Festival Savings & Contribution Tracker",
       title: "Sri Vinayaka Yuva Sena (SVYS)",
-      subtitle:
-        "Devotion · Unity · Service — transparent community fund tracking, verified receipts, and offline PWA resilience.",
+      subtitle: "Devotion · Unity · Service — transparent community festival fund tracker & PWA.",
       description:
-        "A mobile-first community web application for annual Ganesh Chaturthi celebrations. Syncs monthly collections, Google Drive payment proofs, festival expenses, UPI QR payments, Web Audio temple bell acoustics, and role-based admin receipts.",
+        "Mobile-first PWA syncing monthly contributions, Google Drive payment proofs, UPI QR payments, and Web Audio temple bell acoustics.",
       technologies: [
         "HTML5 / CSS3",
-        "JavaScript ES6+",
-        "PWA / Service Worker",
-        "Google Sheets API",
-        "Apps Script",
-        "Web Audio API",
-        "Vercel",
+        "ES6+ JS",
+        "PWA",
+        "Google Sheets",
+        "Web Audio",
       ],
       features: [
-        "Live Google Sheets & Drive synchronization with high-contrast proof viewer",
-        "Role-based admin controls for WhatsApp receipts, reminders & Excel export",
-        "Interactive Devotional Seva (synthesized temple bell harmonics & flower shower)",
+        "Live Google Sheets & Drive proof sync with role-based admin receipts",
+        "Interactive Flower Seva & synthesized Web Audio temple bell chimes",
       ],
       links: {
         github: {
@@ -138,21 +129,19 @@ export const PROJECTS_SECTION = {
       themeBadge: "Event Design · Responsive Web",
       category: "Event Planning & Celebration Showcase",
       title: "Me Kannamma — Event Planner",
-      subtitle:
-        "An expressive, responsive web showcase crafted to present celebration styling, curated themes, and event planning services.",
+      subtitle: "Responsive celebration showcase for weddings, milestones, and bespoke styling.",
       description:
-        "Designed to give families and hosts an inviting digital storefront for exploring event concepts across devices—balancing atmospheric visual hierarchy, intuitive navigation, and fast static delivery on Netlify.",
+        "Presents curated event themes and planning services with responsive layouts and fast static delivery on Netlify.",
       technologies: [
         "HTML5",
         "CSS3",
         "JavaScript",
-        "Responsive Layout",
+        "Responsive UI",
         "Netlify",
       ],
       features: [
-        "Celebration-oriented visual storytelling and responsive mobile-first grids",
-        "Clear service presentation with streamlined visitor navigation",
-        "Static CDN deployment configured on Netlify for rapid page loads",
+        "Celebration-themed visual storytelling across desktop and mobile",
+        "Streamlined service navigation & fast static CDN deployment",
       ],
       links: {
         github: {

@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding-left: clamp(64px, 7vw, 84px);
+  padding-left: clamp(66px, 8vw, 90px);
 }
 
 .corner-brand {

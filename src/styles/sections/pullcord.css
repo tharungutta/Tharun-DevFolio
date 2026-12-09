@@ -5,7 +5,8 @@
 .pullcord-widget {
   position: fixed;
   top: 0;
-  left: clamp(12px, 2vw, 24px);
+  left: clamp(12px, 1.8vw, 24px);
+  width: 40px;
   z-index: calc(var(--z-nav) + 2);
   display: flex;
   flex-direction: column;
@@ -68,7 +69,9 @@ html[data-theme="dark"] .pullcord-filament {
 }
 
 .pullcord-hint {
-  margin-top: -10px;
+  position: absolute;
+  top: calc(100% - 6px);
+  left: 0;
   padding: 2px 7px;
   border-radius: var(--radius-xs);
   background-color: var(--ivory-surface);
@@ -93,10 +96,14 @@ html[data-theme="dark"] .pullcord-filament {
 
 @media (max-width: 640px) {
   .pullcord-widget {
-    left: 10px;
+    left: 8px;
   }
 
   .pullcord-svg {
-    height: 86px;
+    height: 78px;
+  }
+
+  .pullcord-hint {
+    display: none;
   }
 }

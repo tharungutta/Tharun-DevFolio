@@ -5,21 +5,46 @@
    Plate 03: Velvet Rosewood & Champagne Event Atelier Card Stack
    ========================================================================== */
 
+#projects.section {
+  overflow: visible;
+}
+
 .projects-stack {
   display: grid;
-  gap: clamp(40px, 6vw, 72px);
+  gap: clamp(28px, 4vw, 48px);
 }
 
 .project-plate {
   position: relative;
   border-radius: var(--radius-lg);
-  padding: clamp(24px, 4vw, 44px);
+  padding: clamp(20px, 3vw, 34px);
   border: 1px solid var(--ivory-hairline-strong);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 48px);
+  gap: clamp(20px, 3.5vw, 36px);
   align-items: center;
   box-shadow: 0 24px 56px rgba(10, 12, 18, 0.16);
+}
+
+@media (min-width: 900px) {
+  .project-plate {
+    position: sticky;
+  }
+
+  .project-plate:nth-child(1) {
+    top: 68px;
+    z-index: 1;
+  }
+
+  .project-plate:nth-child(2) {
+    top: 96px;
+    z-index: 2;
+  }
+
+  .project-plate:nth-child(3) {
+    top: 124px;
+    z-index: 3;
+  }
 }
 
 /* ==========================================================================

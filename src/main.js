@@ -7,7 +7,6 @@ import "./styles/tokens.css";
 import "./styles/reset.css";
 import "./styles/base.css";
 import "./styles/animations.css";
-import "./styles/cursor.css";
 import "./styles/resume.css";
 import "./styles/sections/navbar.css";
 import "./styles/sections/pullcord.css";
@@ -22,7 +21,6 @@ import { el } from "./utils/dom.js";
 import { bindSmoothAnchors } from "./utils/smoothScroll.js";
 import { initScrollReveals } from "./animations/motionEngine.js";
 import { initMagneticElements } from "./animations/magnetic.js";
-import { initCustomCursor } from "./animations/customCursor.js";
 import { attachSectionBackdrops } from "./animations/backgroundFX.js";
 import { initDistinctScrollEffects } from "./animations/scrollFX.js";
 
@@ -73,7 +71,6 @@ function mountPortfolio() {
     bindSmoothAnchors(document),
     initScrollReveals(document),
     initMagneticElements(document),
-    initCustomCursor(),
     initDistinctScrollEffects(),
     navbar.init(),
     pullCord.init(),
