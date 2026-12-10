@@ -114,3 +114,7 @@
     display: none !important;
   }
 }
+
+/* Keep the custom nib but hide red brackets on navigation and the lamp. */
+.cursor-layer.is-bracket-excluded .cursor-bracket { opacity: 0; transition: none; }
+.cursor-layer.is-bracket-excluded .cursor-nib { opacity: 1; }

@@ -1,109 +1,24 @@
-/* ==========================================================================
-   Physical Pull-Cord Light Switch — Anchored Completely on the Left Edge
-   ========================================================================== */
-
-.pullcord-widget {
-  position: fixed;
-  top: 0;
-  left: clamp(12px, 1.8vw, 24px);
-  width: 40px;
-  z-index: calc(var(--z-nav) + 2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: auto;
-  user-select: none;
-  touch-action: none;
-}
-
-.pullcord-mount {
-  width: 26px;
-  height: 10px;
-  border-radius: 0 0 8px 8px;
-  background-color: var(--ivory-ink-primary);
-  border: 1px solid var(--ivory-hairline-strong);
-  border-top: 0;
-  transition: background-color 300ms ease;
-}
-
-.pullcord-svg {
-  width: 44px;
-  height: 108px;
-  overflow: visible;
-  cursor: grab;
-}
-
-.pullcord-svg:active {
-  cursor: grabbing;
-}
-
-.pullcord-line {
-  stroke: var(--ivory-ink-primary);
-  stroke-width: 2;
-  stroke-dasharray: 2 3;
-  fill: none;
-  transition: stroke 300ms ease;
-}
-
-.pullcord-handle {
-  fill: var(--ivory-surface);
-  stroke: var(--ivory-ink-primary);
-  stroke-width: 1.75;
-  transition:
-    fill 300ms ease,
-    stroke 300ms ease;
-}
-
-.pullcord-filament {
-  fill: var(--accent-light);
-  transition: fill 300ms ease;
-}
-
-html[data-theme="dark"] .pullcord-handle {
-  fill: #2a2419;
-  stroke: #f5b841;
-}
-
-html[data-theme="dark"] .pullcord-filament {
-  fill: #f5b841;
-}
-
-.pullcord-hint {
-  position: absolute;
-  top: calc(100% - 6px);
-  left: 0;
-  padding: 2px 7px;
-  border-radius: var(--radius-xs);
-  background-color: var(--ivory-surface);
-  border: 1px solid var(--ivory-hairline-strong);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  color: var(--ivory-ink-muted);
-  opacity: 0;
-  transform: translateY(-4px);
-  transition:
-    opacity var(--dur-fast) ease,
-    transform var(--dur-fast) ease;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.pullcord-widget:hover .pullcord-hint,
-.pullcord-widget:focus-within .pullcord-hint {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (max-width: 640px) {
-  .pullcord-widget {
-    left: 8px;
-  }
-
-  .pullcord-svg {
-    height: 78px;
-  }
-
-  .pullcord-hint {
-    display: none;
-  }
-}
+/* Light & Shadow final preview integration */
+.lamp-switch{position:fixed;top:0;left:clamp(4px,1vw,14px);width:104px;height:118px;padding:0;border:0;background:none;z-index:calc(var(--z-nav) + 2);overflow:visible;color:var(--ivory-ink-primary);touch-action:none;cursor:grab;user-select:none;outline-offset:2px}
+.lamp-switch:active{cursor:grabbing}.lamp-switch svg{display:block;width:100%;height:100%;overflow:visible;stroke:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lamp-beam{transform-box:view-box;transform-origin:100px 73px;transform:rotate(27deg);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .65s;pointer-events:none;opacity:.82}
+html[data-theme="dark"] .lamp-beam{transform:rotate(-27deg);opacity:1}
+.lamp-pendant{transform-box:view-box;transform-origin:100px 20px;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (pointer:fine){.lamp-switch:hover .lamp-pendant{transform:rotate(3deg)}.lamp-switch:hover .lamp-beam{opacity:1}.lamp-switch:hover .lamp-bulb{filter:drop-shadow(0 0 5px #e8bb7290)}}
+.lamp-switch:active .lamp-pendant{transform:rotate(0deg)}
+.lamp-bulb{transition:filter .5s,fill .5s}html[data-theme="dark"] .lamp-bulb{fill:#f3c776;filter:drop-shadow(0 0 7px #f5b84166)}
+.lamp-halo{opacity:0;transition:opacity .55s}html[data-theme="dark"] .lamp-halo{opacity:.65}
+.lamp-switch:focus-visible{outline:2px solid var(--ivory-ink-secondary);border-radius:12px}
+.lamp-sun,.lamp-moon{transform-box:fill-box;transform-origin:center;transition:color .55s,opacity .55s,transform .85s cubic-bezier(.22,1,.36,1)}
+.lamp-sun{color:#b83e25}.lamp-moon{color:#6f675c;opacity:.65}
+html[data-theme="dark"] .lamp-sun{color:#8a8377;opacity:.5;transform:rotate(65deg) scale(.9)}
+html[data-theme="dark"] .lamp-moon{color:#f3c776;opacity:1;transform:rotate(-12deg) scale(1.08)}
+.lamp-filament{fill:#b83e25;transition:fill .45s}html[data-theme="dark"] .lamp-filament{fill:#f5b841}
+.lamp-stars{opacity:.35;transition:opacity .55s}html[data-theme="dark"] .lamp-stars{opacity:1}
+.lamp-handle{fill:var(--ivory-surface);stroke:currentColor;stroke-width:2.2;transition:fill .4s,stroke .4s}
+html[data-theme="dark"] .lamp-handle{stroke:#f5b841;fill:#2a2419}
+.lamp-switch:hover .lamp-handle{stroke:var(--accent-light)}
+.lamp-switch .pull-guide{opacity:.55;transition:opacity .25s}.lamp-switch:hover .pull-guide{opacity:1}
+.corner-hud-inner{padding-left:clamp(126px,9vw,140px)}
+@media(max-width:767px){.lamp-switch{width:82px;height:93px;left:2px}.corner-hud-inner{padding-left:94px}}
+@media(prefers-reduced-motion:reduce){.lamp-switch,.lamp-switch *{transition:none!important;animation:none!important}.lamp-switch:hover .lamp-pendant{transform:none}}

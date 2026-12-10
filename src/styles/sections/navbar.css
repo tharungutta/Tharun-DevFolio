@@ -385,3 +385,76 @@
     display: none;
   }
 }
+
+/* BEGIN DEVFOLIO MAGNETIC ORBITAL DOCK — local entrance only */
+@media (prefers-reduced-motion: no-preference) {
+  .kinetic-dock,
+  .mobile-dock-pill {
+    transform-origin: center center;
+    animation: devfolio-magnetic-orbital 1600ms linear;
+  }
+
+  /* Stationary landing ripple: the fixed centering transform is untouched. */
+  .dock-anchor::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--accent-light);
+    border-radius: 16px;
+    opacity: 0;
+    pointer-events: none;
+    animation: devfolio-magnetic-ripple 460ms 1104ms ease-out;
+  }
+  .nav-root.is-bottom-dark .dock-anchor::after {
+    border-color: var(--accent-dark);
+  }
+  .kinetic-dock:focus-within,
+  .mobile-dock-pill:focus-within,
+  .dock-anchor:focus-within::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .dock-anchor::after { border-radius: 14px; }
+}
+
+@keyframes devfolio-magnetic-orbital {
+  0% {
+    transform: perspective(900px) translate3d(-9%, calc(-100vh - 100px), 0) rotateZ(-12deg) rotateY(-22deg) rotateX(24deg) scale(.76);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(.18,.75,.36,1);
+  }
+  12% { opacity: 1; }
+  35% {
+    transform: perspective(900px) translate3d(6%, -42vh, 0) rotateZ(6deg) rotateY(12deg) rotateX(-10deg) scale(.94);
+    animation-timing-function: cubic-bezier(.22,.75,.42,1);
+  }
+  52% {
+    transform: perspective(900px) translate3d(-1.5%, -104px, 0) rotateZ(-2deg) rotateY(-4deg) rotateX(4deg) scale(.99);
+    animation-timing-function: ease-in-out;
+  }
+  61% {
+    transform: perspective(900px) translate3d(0, -116px, 0) rotateZ(0) rotateY(0) rotateX(0) scale(1);
+    animation-timing-function: cubic-bezier(.65,0,.95,.7);
+  }
+  69% {
+    transform: translateY(0) scale(1.042,.89);
+    animation-timing-function: cubic-bezier(.12,.82,.3,1);
+  }
+  82% {
+    transform: translateY(-20px) scale(.991,1.035);
+    animation-timing-function: cubic-bezier(.45,0,.8,.9);
+  }
+  92% {
+    transform: translateY(2px) scale(1.008,.98);
+    animation-timing-function: ease-out;
+  }
+  100% { transform: none; opacity: 1; }
+}
+
+@keyframes devfolio-magnetic-ripple {
+  from { opacity: .4; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.075,1.6); }
+}
+/* END DEVFOLIO MAGNETIC ORBITAL DOCK */
