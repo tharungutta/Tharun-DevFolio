@@ -118,3 +118,17 @@
 /* Keep the custom nib but hide red brackets on navigation and the lamp. */
 .cursor-layer.is-bracket-excluded .cursor-bracket { opacity: 0; transition: none; }
 .cursor-layer.is-bracket-excluded .cursor-nib { opacity: 1; }
+
+/* DEVFOLIO: native controls and fire alignment fix */
+/* Hide the entire custom cursor instantly, only on these two controls. */
+.cursor-layer.is-native-control { visibility: hidden; }
+.hero-actions .btn.resume-fire,
+.hero-actions .btn.resume-fire *,
+body.has-custom-cursor .hero-actions .btn.resume-fire,
+body.has-custom-cursor .hero-actions .btn.resume-fire * { cursor: pointer !important; }
+.pullcord-widget, .pullcord-widget *,
+body.has-custom-cursor .pullcord-widget,
+body.has-custom-cursor .pullcord-widget * { cursor: grab !important; }
+.pullcord-widget:active, .pullcord-widget:active *,
+body.has-custom-cursor .pullcord-widget:active,
+body.has-custom-cursor .pullcord-widget:active * { cursor: grabbing !important; }

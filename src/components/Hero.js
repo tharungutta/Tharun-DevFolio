@@ -9,6 +9,8 @@ import { runDecryptText } from "../animations/decryptedText.js";
 import { EDITORIAL_EASE, prefersReducedMotion } from "../animations/motionEngine.js";
 import { initHeroCanvas } from "../animations/backgroundFX.js";
 import { openResumeViewer } from "./ResumeViewer.js";
+import { initResumeFire } from "../animations/resumeFire.js";
+import "../animations/resume-fire.css";
 import { PROFILE } from "../data/profile.js";
 
 export function renderHero() {
@@ -180,11 +182,12 @@ export function renderHero() {
   );
 
   const init = () => {
+    const stopResumeFire = initResumeFire(resumeBtn);
     const stopCanvas = initHeroCanvas(section);
     animateSplitWords(titleEl, { delay: 0.08, staggerStep: 0.07 });
     runDecryptText(coordSpan, "00 / Portfolio 2026", 460);
 
-    if (prefersReducedMotion()) return stopCanvas;
+    if (prefersReducedMotion()) return () => { stopResumeFire(); stopCanvas(); };
 
     animate(
       [roleRow, taglineEl, actions],
@@ -214,6 +217,7 @@ export function renderHero() {
     );
 
     return () => {
+      stopResumeFire();
       stopCanvas();
       if (typeof stopScroll === "function") stopScroll();
       if (typeof stopCopyParallax === "function") stopCopyParallax();

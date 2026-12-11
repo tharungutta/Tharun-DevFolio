@@ -115,7 +115,9 @@ export function initCustomCursor() {
         );
       layer.classList.toggle("is-dark", darkSurface);
 
-      const excluded = Boolean(target.closest(".pullcord-widget, .nav-root"));
+      const nativeControl = Boolean(target.closest(".resume-fire, .pullcord-widget"));
+      layer.classList.toggle("is-native-control", nativeControl);
+      const excluded = nativeControl || Boolean(target.closest(".nav-root"));
       layer.classList.toggle("is-bracket-excluded", excluded);
       const match = excluded ? null : target.closest(INTERACTIVE_SELECTOR);
       if (match !== snappedTarget) {
@@ -139,7 +141,7 @@ export function initCustomCursor() {
 
   const onLeave = () => {
     snappedTarget = null;
-    layer.classList.remove("is-visible", "is-snapped", "is-bracket-excluded");
+    layer.classList.remove("is-visible", "is-snapped", "is-bracket-excluded", "is-native-control");
   };
 
   window.addEventListener("pointermove", onMove, { passive: true });

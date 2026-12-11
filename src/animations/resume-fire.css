@@ -1,0 +1,27 @@
+/* UI Peak fire-button integration: original canvas stacking; local button palette. */
+.hero-actions .btn.resume-fire {
+  --resume-face: #1c1b1b; --resume-ink: #fff;
+  position: relative; isolation: isolate; overflow: visible;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 170px; height: 52px; padding: 0 28px; border-radius: 999px;
+  border: 1px solid var(--resume-face); background: var(--resume-face); color: var(--resume-ink);
+  font-size: 15px; font-weight: 600; text-decoration: none;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background .2s, border-color .2s, text-shadow .5s ease;
+}
+html[data-theme="dark"] .hero-actions .btn.resume-fire { --resume-face: #fff; --resume-ink: #1c1b1b; }
+.hero-actions .btn.resume-fire:hover { transform: scale(1.04); background: var(--resume-face); color: var(--resume-ink); border-color: var(--resume-face); }
+.hero-actions .btn.resume-fire:active { transform: scale(.96); }
+.hero-actions .btn.resume-fire.fb-on { z-index: 2; text-shadow: 0 0 1px var(--resume-face), 0 0 5px var(--resume-face), 0 0 10px var(--resume-face); }
+.hero-actions .btn.resume-fire > .fb-fire { position: absolute; z-index: -1; pointer-events: none; display: block; }
+.hero-actions .btn.resume-fire > span { position: relative; z-index: 0; display: inline-flex; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .hero-actions .btn.resume-fire { transition: none; } .hero-actions .btn.resume-fire:hover, .hero-actions .btn.resume-fire:active { transform: none; } }
+
+/* DEVFOLIO: native controls and fire alignment fix */
+/* The global reset caps canvas width to 100%; UIpeak needs its 44px side padding. */
+.hero-actions .btn.resume-fire > canvas.fb-fire {
+  max-width: none !important;
+  max-height: none !important;
+  box-sizing: content-box;
+  margin: 0; padding: 0; border: 0;
+  pointer-events: none;
+}
