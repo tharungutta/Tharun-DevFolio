@@ -1,0 +1,17 @@
+#portal-opening{position:fixed;inset:0;z-index:10000;overflow:hidden;display:block;color:#ede6d9;background:transparent;isolation:isolate}#portal-opening[hidden]{display:none}#portal-opening canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;pointer-events:none}body.portal-running{overflow:hidden}.portal-running .dock-anchor{visibility:hidden}
+.portal-top,.portal-bottom{position:absolute;display:flex;justify-content:space-between;align-items:center;gap:16px;left:clamp(20px,4vw,64px);right:clamp(20px,4vw,64px);font:10px/1.5 var(--font-mono);letter-spacing:.14em}.portal-top{top:clamp(20px,4vh,44px)}.portal-bottom{bottom:clamp(20px,4vh,44px);align-items:flex-end}.portal-brand{display:flex;gap:12px;align-items:center}.portal-mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #ede6d943;border-radius:7px;font:22px var(--font-display);letter-spacing:-.08em}.portal-top strong{display:block;font-weight:500}.portal-top small,.portal-bottom small{color:#b0a397;font-size:9px;display:block;letter-spacing:.12em}.portal-edition{text-align:right}.portal-info{display:flex;align-items:flex-end;gap:18px}.portal-count{font:clamp(44px,7vw,76px)/.82 var(--font-display);letter-spacing:-.055em;font-variant-numeric:tabular-nums;color:#f2eadd}.portal-count span{font:12px var(--font-mono);color:#c17760;margin-left:3px}.portal-status{min-width:120px;padding-bottom:2px}.portal-status strong{display:block;color:#f0dfcb;font-weight:400;letter-spacing:.08em}.portal-line{position:absolute;left:0;right:0;bottom:0;height:2px;background:#e9e0cf1c}.portal-line i{display:block;width:100%;height:100%;background:#cf6249;transform-origin:left;transform:scaleX(0);transition:transform .45s cubic-bezier(.22,1,.36,1)}.portal-controls{display:flex;gap:8px}.portal-controls button{background:#15131099;border:1px solid #e9e0cf3b;color:#f2eadd;border-radius:100px;font:10px var(--font-mono);padding:9px 12px;white-space:nowrap;cursor:pointer}.portal-controls button:hover{border-color:#d87c64}.portal-controls button:focus-visible{outline-color:#e05d41}.portal-note{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);font:10px var(--font-mono);letter-spacing:.16em;color:#b2a394;white-space:nowrap;pointer-events:none}
+@media(max-width:600px){.portal-top,.portal-bottom{left:16px;right:16px;letter-spacing:.06em}.portal-mark{width:30px;height:30px;font-size:18px}.portal-info{gap:10px}.portal-status{min-width:0;max-width:100px}.portal-count{font-size:44px}.portal-controls button{padding:8px}.portal-edition small{display:none}.portal-note{font-size:8px;bottom:19%}}
+/* Dock must start its own entrance AFTER the portal completes. */
+.portal-running .kinetic-dock,.portal-running .mobile-dock-pill,.portal-running .dock-anchor::after{animation:none!important}
+.portal-running .cursor-layer{display:none!important}
+body.portal-running #portal-opening,body.portal-running #portal-opening button{cursor:auto!important}
+body.portal-running #portal-opening button{cursor:pointer!important}
+#portal-opening canvas{max-width:none!important}
+
+#portal-opening:not(.portal-live){background:#11100e}
+#portal-opening.portal-live{background:transparent}
+
+/* Static accessible loader when the operating system requests reduced motion. */
+#portal-opening.portal-static{background:#11100e}
+#portal-opening.portal-static canvas{display:none}
+#portal-opening.portal-static .portal-line i{transition:none}

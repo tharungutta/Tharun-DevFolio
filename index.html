@@ -16,8 +16,23 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+  <style id="portal-critical">#portal-opening{position:fixed;inset:0;z-index:10000;background:#11100e;color:#eee5d7;font:12px system-ui}#portal-opening[hidden]{display:none!important}#portal-opening:not(.portal-live) canvas,#portal-opening:not(.portal-live) .portal-note,#portal-opening:not(.portal-live) .portal-line{display:none}#portal-opening:not(.portal-live) .portal-top{position:absolute;top:24px;left:24px;right:24px;display:flex;justify-content:space-between}#portal-opening:not(.portal-live) .portal-bottom{position:absolute;bottom:24px;left:24px;right:24px;display:flex;justify-content:space-between}#portal-opening:not(.portal-live) .portal-brand{display:flex;gap:12px}#portal-opening:not(.portal-live) small{display:block}#portal-opening:not(.portal-live) button{background:transparent;color:inherit;border:1px solid #ffffff40;padding:8px;border-radius:20px}body.portal-running{overflow:hidden}</style><script>
+  document.documentElement.dataset.theme = 'light';
+  try { localStorage.removeItem('tharun-theme'); } catch {}
+  document.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('portal-opening');
+    if (!el) return;
+    const fallback = () => {
+      if (!el.isConnected || el.classList.contains('portal-live')) return;
+      el.remove(); document.body.classList.remove('portal-running');
+    };
+    document.getElementById('portal-skip')?.addEventListener('click', fallback);
+    setTimeout(fallback, 20000);
+  }, {once:true});
+</script>
   </head>
-  <body>
+  <body class="portal-running">
+<section id="portal-opening" aria-label="Portfolio loading"><canvas aria-hidden="true"></canvas><div class="portal-top"><div class="portal-brand"><div class="portal-mark">TG</div><div><strong>THARUN / DEVFOLIO</strong><small>INDEPENDENT DEVELOPER · 2026</small></div></div><div class="portal-edition"><strong>THE MISSING PIECE</strong><small>01 / REALITY PORTAL</small></div></div><div class="portal-note" id="portal-note">SEARCHING FOR THE FRAME</div><div class="portal-bottom"><div class="portal-info"><div class="portal-count" aria-hidden="true"><b id="portal-number" style="font-weight:400">00</b><span>%</span></div><div class="portal-status" role="status" aria-live="polite"><small>ESSENTIAL ASSETS</small><strong id="portal-status">Preparing interface</strong></div></div><div class="portal-controls"><button id="portal-skip">Skip ↗</button></div></div><div class="portal-line"><i></i></div></section>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>

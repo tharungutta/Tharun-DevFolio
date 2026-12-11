@@ -36,7 +36,7 @@ export function renderPullCordSwitch() {
     try { localStorage.setItem("tharun-theme", dark ? "dark" : "light"); } catch {}
     if (notify) { playSwitchSound(dark); showToast(dark ? "Darkroom Mode Activated" : "Warm Ivory Day Mode Activated"); }
   }
-  try { if (localStorage.getItem("tharun-theme") === "dark") setTheme(true, false); } catch {}
+  setTheme(false, false); // Every new page visit begins in light mode.
   function cancelCue() { interacted = true; clearTimeout(cueTimer); cancelAnimationFrame(raf); }
   function drawPull(y) { offset = y; lampCord.setAttribute("d", `M100 78Q100 ${95+y*.45} 100 ${116+y}`); lampPull.setAttribute("transform", `translate(100 ${116+y})`); }
   function returnCord() {

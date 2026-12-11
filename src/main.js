@@ -35,6 +35,8 @@ import { renderProjectsShowcase } from "./components/ProjectsShowcase.js";
 import { renderJourneySection } from "./components/JourneySection.js";
 import { renderContactFooter } from "./components/ContactFooter.js";
 
+import { startRealityPortal } from "./components/RealityPortal.js";
+
 function mountPortfolio() {
   const root = document.getElementById("app");
   if (!root) return;
@@ -65,6 +67,21 @@ function mountPortfolio() {
   root.appendChild(pullCord.element);
   root.appendChild(main);
 
+  // DEVFOLIO PORTAL STARTUP BEGIN
+  let lampCleanup;
+  const revealDone = () => {
+    try { lampCleanup = pullCord.init(); } catch(error) { console.warn('[Reality Portal] lamp cue', error); }
+  };
+  try { startRealityPortal(root, revealDone); } catch(error) {
+    console.error('[Reality Portal] startup failed',error);
+    document.getElementById('portal-opening')?.remove();
+    document.body.classList.remove('portal-running');
+    root.inert = false;
+    revealDone();
+  }
+  window.addEventListener('pagehide', () => { if(typeof lampCleanup === 'function') lampCleanup(); }, {once:true});
+  // DEVFOLIO PORTAL STARTUP END
+
   // Attach architectural animated backdrops for every section
   attachSectionBackdrops();
 
@@ -76,7 +93,7 @@ function mountPortfolio() {
     initCustomCursor(),
     initDistinctScrollEffects(),
     navbar.init(),
-    pullCord.init(),
+
     hero.init(),
     about.init(),
     skills.init(),
